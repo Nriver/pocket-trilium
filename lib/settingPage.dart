@@ -126,7 +126,68 @@ class _SettingPageState extends State<SettingPage> {
             }
           },
         ),
+        ListTile(
+          isThreeLine: true,
+          leading: const Icon(Icons.content_cut_outlined),
+          title: Text(l10n.shareClipModeDefault),
+          subtitle: Text(
+            '${l10n.currentSelection(_shareClipModeDefaultLabel(l10n, Util.getGlobal("shareClipModeDefault") as int))}\n'
+            '${l10n.shareClipModeDefaultSubtitle}',
+          ),
+          trailing: const Icon(Icons.edit_outlined),
+          onTap: () => _showShareClipModePicker(context, l10n),
+        ),
       ],
+    );
+  }
+
+  String _shareClipModeDefaultLabel(AppLocalizations l10n, int mode) {
+    switch (mode) {
+      case 1:
+        return l10n.shareClipModeFullPage;
+      case 2:
+        return l10n.shareClipModeRememberLast;
+      case 0:
+      default:
+        return l10n.shareClipModeLink;
+    }
+  }
+
+  Future<void> _showShareClipModePicker(
+    BuildContext context,
+    AppLocalizations l10n,
+  ) async {
+    final options = <int, String>{
+      0: l10n.shareClipModeLink,
+      1: l10n.shareClipModeFullPage,
+      2: l10n.shareClipModeRememberLast,
+    };
+    final current = Util.getGlobal("shareClipModeDefault") as int;
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: Text(l10n.shareClipModeDefault),
+          contentPadding: const EdgeInsets.symmetric(vertical: 8),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: options.entries.map((e) {
+              final selected = e.key == current;
+              return ListTile(
+                title: Text(e.value),
+                trailing: selected
+                    ? Icon(Icons.check, color: Theme.of(dialogContext).colorScheme.primary)
+                    : null,
+                onTap: () {
+                  Navigator.of(dialogContext).pop();
+                  G.prefs.setInt("shareClipModeDefault", e.key);
+                  setState(() {});
+                },
+              );
+            }).toList(),
+          ),
+        );
+      },
     );
   }
 

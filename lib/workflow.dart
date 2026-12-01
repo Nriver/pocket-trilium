@@ -179,6 +179,10 @@ class Util {
       case "imageCompressMode" : return b ? G.prefs.getInt(key)! : (value){G.prefs.setInt(key, value); return value;}(1);
       //图片插入格式: 0=原始JPG(默认), 1=WebP
       case "imageFormat" : return b ? G.prefs.getInt(key)! : (value){G.prefs.setInt(key, value); return value;}(0);
+      //分享链接默认剪藏方式: 0=仅链接, 1=剪藏全文, 2=记住上次选择(默认)
+      case "shareClipModeDefault" : return b ? G.prefs.getInt(key)! : (value){G.prefs.setInt(key, value); return value;}(2);
+      //上次在分享面板中选择的剪藏方式: 0=仅链接(默认), 1=剪藏全文
+      case "shareClipModeLast" : return b ? G.prefs.getInt(key)! : (value){G.prefs.setInt(key, value); return value;}(0);
       //按安卓返回键时优先关闭网页内的弹窗和菜单
       case "isBackButtonCloseEnabled" : return b ? G.prefs.getBool(key)! : (value){G.prefs.setBool(key, value); return value;}(true);
       case "statusBarColorMode" : return b ? G.prefs.getString(key)! : (value){G.prefs.setString(key, value); return value;}(StatusBarMode.system);

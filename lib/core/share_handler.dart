@@ -353,6 +353,11 @@ class _ShareCaptureSheet extends StatefulWidget {
 
 enum _ClipMode { link, fullPage }
 
+// 分享面板默认剪藏方式设置: 0=仅链接, 1=剪藏全文, 2=记住上次选择
+const int _clipModeDefaultLink = 0;
+const int _clipModeDefaultFullPage = 1;
+const int _clipModeDefaultRememberLast = 2;
+
 class _ShareCaptureSheetState extends State<_ShareCaptureSheet> {
   bool _initialized = false;
   late final TextEditingController _titleController;
@@ -371,6 +376,25 @@ class _ShareCaptureSheetState extends State<_ShareCaptureSheet> {
       _hasUrl &&
       widget.payload.images.isEmpty &&
       widget.payload.files.isEmpty;
+
+  int _clipModeToValue(_ClipMode mode) => mode == _ClipMode.fullPage
+      ? _clipModeDefaultFullPage
+      : _clipModeDefaultLink;
+
+  _ClipMode _initialClipMode() {
+    if (!_canClipFullPage) return _ClipMode.link;
+
+    final int defaultMode = Util.getGlobal("shareClipModeDefault") as int;
+    if (defaultMode == _clipModeDefaultRememberLast) {
+      final int lastMode = Util.getGlobal("shareClipModeLast") as int;
+      return lastMode == _clipModeDefaultFullPage
+          ? _ClipMode.fullPage
+          : _ClipMode.link;
+    }
+    return defaultMode == _clipModeDefaultFullPage
+        ? _ClipMode.fullPage
+        : _ClipMode.link;
+  }
 
   @override
   void didChangeDependencies() {
@@ -409,6 +433,7 @@ class _ShareCaptureSheetState extends State<_ShareCaptureSheet> {
     _titleController = TextEditingController(text: title);
     _contentController = TextEditingController(text: content);
     _includeLink = url != null && url.isNotEmpty;
+    _clipMode = _initialClipMode();
     _initialTitle = title;
   }
 
@@ -771,7 +796,12 @@ class _ShareCaptureSheetState extends State<_ShareCaptureSheet> {
                 onSelectionChanged: _saving
                     ? null
                     : (Set<_ClipMode> selection) {
-                        setState(() => _clipMode = selection.first);
+                        final _ClipMode mode = selection.first;
+                        setState(() => _clipMode = mode);
+                        G.prefs.setInt(
+                          "shareClipModeLast",
+                          _clipModeToValue(mode),
+                        );
                       },
               ),
               if (fullPage)
