@@ -17,6 +17,47 @@ class D {
   // Trilium 可选版本列表
   static const List<Map<String, dynamic>> triliumVersions = [
     {
+      'name': '0.109.0',
+      'suffix': '(GitHub)',
+      'url': 'https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-Server-v0.109.0-linux-arm64.tar.xz',
+      'lang': 'multi',
+    },
+    {
+      'name': '0.109.0',
+      'suffix': '(Gitee)',
+      'url': 'https://gitee.com/nriver/pocket-trilium/releases/download/v1/TriliumNotes-Server-v0.109.0-linux-arm64.tar.xz',
+      'lang': 'multi',
+    },
+    {
+      'name': '0.64.3 Plus',
+      'suffix': '(Gitee)',
+      'url': 'https://gitee.com/nriver/pocket-trilium/releases/download/v1/trilium-linux-arm64-server-0.64.3-cn.tar.xz',
+      'lang': 'zh-only',
+    },
+    {
+      'name': '0.64.3 Plus',
+      'suffix': '(Github)',
+      'url': 'https://github.com/Nriver/trilium-plus/releases/download/v0.64.3/trilium-linux-arm64-server-0.64.3.tar.xz',
+      'lang': 'en-only',
+    },
+  ];
+
+  // Trilium 历史版本列表
+  // 记录之前提供过的旧版本，按从新到旧排列，供需要时选择安装
+  static const List<Map<String, dynamic>> triliumHistoricalVersions = [
+    {
+      'name': '0.108.1',
+      'suffix': '(GitHub)',
+      'url': 'https://github.com/TriliumNext/Trilium/releases/download/v0.108.1/TriliumNotes-Server-v0.108.1-linux-arm64.tar.xz',
+      'lang': 'multi',
+    },
+    {
+      'name': '0.108.1',
+      'suffix': '(Gitee)',
+      'url': 'https://gitee.com/nriver/pocket-trilium/releases/download/v1/TriliumNotes-Server-v0.108.1-linux-arm64.tar.xz',
+      'lang': 'multi',
+    },
+    {
       'name': '0.108.0',
       'suffix': '(GitHub)',
       'url': 'https://github.com/TriliumNext/Trilium/releases/download/v0.108.0/TriliumNotes-Server-v0.108.0-linux-arm64.tar.xz',
@@ -28,23 +69,6 @@ class D {
       'url': 'https://gitee.com/nriver/pocket-trilium/releases/download/v1/TriliumNotes-Server-v0.108.0-linux-arm64.tar.xz',
       'lang': 'multi',
     },
-    {
-      'name': '0.64.2 Plus',
-      'suffix': '(Gitee)',
-      'url': 'https://gitee.com/nriver/pocket-trilium/releases/download/v1/trilium-linux-arm64-server-0.64.2-cn.tar.xz',
-      'lang': 'zh-only',
-    },
-    {
-      'name': '0.64.2 Plus',
-      'suffix': '(Github)',
-      'url': 'https://github.com/Nriver/trilium-plus/releases/download/v0.64.2/trilium-linux-arm64-server-0.64.2.tar.xz',
-      'lang': 'en-only',
-    },
-  ];
-
-  // Trilium 历史版本列表
-  // 记录之前提供过的旧版本，按从新到旧排列，供需要时选择安装
-  static const List<Map<String, dynamic>> triliumHistoricalVersions = [
     {
       'name': '0.107.0',
       'suffix': '(GitHub)',
@@ -116,6 +140,18 @@ class D {
       'suffix': '(GitHub)',
       'url': 'https://github.com/TriliumNext/Trilium/releases/download/v0.101.3/TriliumNotes-Server-v0.101.3-linux-arm64.tar.xz',
       'lang': 'multi',
+    },
+    {
+      'name': '0.64.2 Plus',
+      'suffix': '(Gitee)',
+      'url': 'https://gitee.com/nriver/pocket-trilium/releases/download/v1/trilium-linux-arm64-server-0.64.2-cn.tar.xz',
+      'lang': 'zh-only',
+    },
+    {
+      'name': '0.64.2 Plus',
+      'suffix': '(Github)',
+      'url': 'https://github.com/Nriver/trilium-plus/releases/download/v0.64.2/trilium-linux-arm64-server-0.64.2.tar.xz',
+      'lang': 'en-only',
     },
     {
       'name': '0.64.1 Plus',
